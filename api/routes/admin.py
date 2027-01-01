@@ -17,7 +17,10 @@ def list_bookings():
 
 @router.patch("/api/admin/bookings/{booking_id}", response_model=dict)
 def update_booking(booking_id: int, body: ReservationStatusUpdate):
-    ok = agent_db.update_reservation_status(booking_id, body.status)
+    try:
+        ok = agent_db.update_reservation_status(booking_id, body.status)
+    except agent_db.SoldOutError as exc:
+        raise HTTPException(status_code=409, detail="Ph\u00f2ng kh\u00f4ng c\u00f2n tr\u1ed1ng trong th\u1eddi gian n\u00e0y.") from exc
     if not ok:
         raise HTTPException(status_code=404, detail="Không tìm thấy đặt phòng.")
     return {"id": booking_id, "status": body.status}

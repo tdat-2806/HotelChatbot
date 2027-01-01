@@ -20,9 +20,9 @@ def test_prompt_forbids_inference_beyond_tool_result():
     assert "suy luận" in p
 
 
-def test_prompt_rejects_out_of_scope_topics():
+def test_prompt_supports_general_topics():
     p = build_system_prompt()
-    assert "ngoài phạm vi resort" in p
+    assert "trả lời trực tiếp bằng kiến thức chung" in p and "KHÔNG gọi công cụ resort" in p
 
 
 def test_prompt_mentions_booking_tool():

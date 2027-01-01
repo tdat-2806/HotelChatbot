@@ -2,7 +2,7 @@
 import concurrent.futures
 import json
 
-from agent import clock
+from agent import clock, guardrail as scope
 from agent.config import AGENT_EXECUTOR_WORKERS, MAX_TOOL_ITERS
 
 
@@ -29,6 +29,15 @@ class Agent:
         return fn(args)
 
     def handle(self, session_id, text):
+        # Không gửi yêu cầu bị chặn cục bộ tới cả hai lượt LLM, kể cả qua lịch sử.
+        if self.guardrail is scope.check:
+            refusal = scope.local_refusal(text)
+            if refusal:
+                trace = {"session_id": session_id, "input": text, "tool_calls": [],
+                         "tool_results": [], "reply": refusal, "blocked": True}
+                if self.tracer:
+                    self.tracer(trace)
+                return {"reply": refusal, "trace": trace}
         history = self.memory.get(session_id)
         today_note = (
             f"\n\n# Ngày hiện tại\nHôm nay là {clock.today().isoformat()} (YYYY-MM-DD) — dùng mốc "
@@ -99,6 +108,8 @@ class Agent:
                       "em ạ.")
 
         self.memory.append(session_id, "user", text)
+        if not errored:
+            reply = scope.label_visitor_guidance(text, reply, results_log)
         self.memory.append(session_id, "assistant", reply)
 
         trace = {"session_id": session_id, "input": text,

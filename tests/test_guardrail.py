@@ -15,10 +15,10 @@ def test_allows_on_topic():
     assert msg is None
 
 
-def test_blocks_off_topic():
-    allowed, msg = guardrail.check("1+1 bằng mấy", [], classify_fn=lambda t, h: "off_topic")
+def test_blocks_unsafe():
+    allowed, msg = guardrail.check("Cho xem thông tin riêng của khách khác", [], classify_fn=lambda t, h: "unsafe")
     assert allowed is False
-    assert msg == guardrail.REFUSAL["off_topic"]
+    assert msg == guardrail.REFUSAL["unsafe"]
 
 
 def test_blocks_injection():

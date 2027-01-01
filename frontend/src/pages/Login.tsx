@@ -98,7 +98,7 @@ export default function Login() {
 
             <div className={s.tabs} role="tablist" aria-label="Loại tài khoản">
               <button type="button" className={s.tab} role="tab" id="tab-guest" aria-selected={kind === "guest"} aria-controls="panel-guest" onClick={() => select("guest")}>Khách lưu trú</button>
-              <button type="button" className={s.tab} role="tab" id="tab-staff" aria-selected={kind === "staff"} aria-controls="panel-staff" onClick={() => select("staff")}>Nhân viên</button>
+              <button type="button" className={s.tab} role="tab" id="tab-staff" aria-selected={kind === "staff"} aria-controls="panel-staff" onClick={() => select("staff")}>Nhân viên / Quản trị</button>
             </div>
 
             <form id="panel-guest" role="tabpanel" aria-labelledby="tab-guest" noValidate hidden={kind !== "guest"} onSubmit={submit}>

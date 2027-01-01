@@ -1,4 +1,4 @@
-"""Tạo & nâng cấp hotel.db: migration đánh số (PRAGMA user_version) + seed phòng/admin.
+﻿"""Tạo & nâng cấp hotel.db: migration đánh số (PRAGMA user_version) + seed phòng/admin.
 
 Gọi init_db() MỘT lần lúc app khởi động (FastAPI lifespan / CLI / eval). Import module này KHÔNG ghi
 gì vào DB.
@@ -151,7 +151,7 @@ def init_db(db_path=DB_PATH, rooms_path=ROOMS_PATH, admin_username=ADMIN_USERNAM
     conn = sqlite3.connect(db_path, isolation_level=None)   # tự quản lý transaction
     try:
         conn.execute("PRAGMA busy_timeout=5000")
-        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA journal_mode=DELETE")
         conn.execute("BEGIN IMMEDIATE")
         try:
             migrate(conn)

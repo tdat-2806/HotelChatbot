@@ -9,6 +9,10 @@
 .intro h1 { margin: 0; font-weight: 300; font-size: clamp(var(--fs-xl), 2.4vw, 34px); letter-spacing: .12em; text-transform: uppercase; line-height: 1.35; text-wrap: balance; }
 .intro .sub { margin: var(--s4) 0 var(--s7); font-size: var(--fs-xl); font-weight: 300; color: #4A4843; letter-spacing: .03em; }
 .intro p.body { max-width: 78ch; margin: 0 auto var(--s6); font-size: var(--fs-lg); font-weight: 300; line-height: 1.75; letter-spacing: .035em; color: #4A4843; }
+.facts { max-width: 900px; margin: 0 auto var(--s7); display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding: 24px 0; border-block: 1px solid var(--line); }
+.facts dt { font-size: var(--fs-sm); color: var(--muted); }
+.facts dd { margin: 6px 0 0; font-size: var(--fs-xl); font-weight: 400; }
+@media (max-width: 720px) { .facts { grid-template-columns: repeat(2,1fr); } }
 .intro p.body:last-of-type { margin-bottom: 0; }
 .feature { aspect-ratio: 21 / 9; overflow: hidden; }
 .feature img { width: 100%; height: 100%; object-fit: cover; }

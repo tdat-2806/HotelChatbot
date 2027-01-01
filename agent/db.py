@@ -279,6 +279,17 @@ def update_reservation_status(reservation_id, status, db_path=DB_PATH):
     """Đổi status ('paid'/'cancelled'/'completed'). True nếu có dòng bị sửa."""
     conn = _connect_rw(db_path)
     try:
+        if status == "paid":
+            conn.execute("BEGIN IMMEDIATE")
+            conflict = conn.execute(
+                "SELECT 1 FROM reservations r WHERE r.id=? AND r.status!='paid' AND "
+                "(r.room_id IS NULL OR EXISTS (SELECT 1 FROM reservations other "
+                "WHERE other.room_id=r.room_id AND other.status='paid' "
+                "AND other.check_in < r.check_out AND other.check_out > r.check_in))",
+                (reservation_id,),
+            ).fetchone()
+            if conflict:
+                raise SoldOutError("Room unavailable for these dates")
         cur = conn.execute("UPDATE reservations SET status=? WHERE id=?", (status, reservation_id))
         conn.commit()
         return cur.rowcount > 0
